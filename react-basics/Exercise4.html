@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercice2</title>
+  </head>
+  <style>
+    .button-container {
+      background-color: rgb(25, 135, 84);
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: none;
+    }
+  </style>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function App() {
+        return (
+          <>
+            <ButtonColor />
+          </>
+        );
+      }
+      function ButtonColor() {
+        const [isButtonOn, setIsButtonOn] = React.useState(true);
+        function changeText() {
+          isButtonOn === true ? setIsButtonOn(false) : setIsButtonOn(true);
+          isButtonOn === false ? setIsButtonOn(true) : setIsButtonOn(false);
+        }
+
+        return (
+          <button
+            onClick={changeText}
+            className="button-container"
+            style={{
+              backgroundColor: isButtonOn
+                ? "rgb(25, 135, 84)"
+                : "rgb(220, 53, 69)",
+            }}
+          >
+            {isButtonOn === true ? "ON" : "OFF"}
+          </button>
+        );
+      }
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

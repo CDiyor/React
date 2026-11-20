@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function ButtonCount({ count, setCount }) {
+        function updateCounter() {
+          const newCount = count + 1;
+          setCount(newCount);
+        }
+        return (
+          <>
+            <button onClick={updateCounter}> Clicked {count} times</button>
+          </>
+        );
+      }
+      function ButtonReset({ count, setCount }) {
+        function resetButton() {
+          setCount(0);
+        }
+        return <button onClick={resetButton}>Reset</button>;
+      }
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+        function showConsole() {
+          console.log("CLicked");
+        }
+
+        return (
+          <>
+            <ButtonCount count={count} setCount={setCount} />
+            <ButtonCount count={count} setCount={setCount} />
+            <ButtonReset count={count} setCount={setCount} />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

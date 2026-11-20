@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const button = <button>Good job!</button>;
+      const paragraph = <p>My name is Chris</p>;
+      var productCost = 0;
+      var socksCost = 10;
+      var tshirtCost = 8;
+      var shippingCost = 5;
+      productCost = socksCost + 2 * tshirtCost;
+      console.log(productCost);
+      const todayDate = <p>Today is {dayjs().format("MMMM D")}</p>;
+      const currentTime = <p>Current time is {dayjs().format("h:mm A")}</p>;
+      const productDisplay = <p> Product cost: ${productCost}</p>;
+      const div = (
+        <div>
+          <p>Product cost: ${productCost}</p>
+          <p>Shipping cost: ${shippingCost}</p>
+          <p>Total cost: ${productCost + shippingCost}</p>
+          <button>Place your order</button>
+        </div>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(currentTime);
+    </script>
+  </body>
+</html>

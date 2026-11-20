@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercice2.2</title>
+  </head>
+  <style>
+    .login-btn {
+      padding: 12px 15px;
+      background-color: rgb(0, 123, 255);
+      border-radius: 10px;
+      border: none;
+    }
+    .login-input {
+      padding: 8px 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function LoginForm() {
+        const [showPassword, setShowPassword] = React.useState(false);
+        function passwordToggle() {
+          showPassword === false
+            ? setShowPassword(true)
+            : setShowPassword(false);
+          showPassword === true
+            ? setShowPassword(false)
+            : setShowPassword(true);
+        }
+        return (
+          <>
+            <div>
+              <input placeholder="Email" className="login-input"></input>
+            </div>
+            <div>
+              <input
+                placeholder="Password"
+                className="login-input"
+                type={showPassword === true ? "text" : "password"}
+              ></input>
+              <button onClick={passwordToggle}>Show</button>
+            </div>
+            <button className="login-btn">Login</button>
+            <button className="login-btn">Sign Up</button>
+          </>
+        );
+      }
+      function App() {
+        return (
+          <>
+            <LoginForm />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
