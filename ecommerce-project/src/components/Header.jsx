@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 export function Header() {
     return (
         <>
+
             <div className="header">
                 <div className="left-section">
                     <Link to="/" className="header-link">
