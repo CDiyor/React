@@ -20,7 +20,7 @@ function App() {
 
     loadCart();
   }, []);
-
+  window.axios = axios;
 
   return (
     <>
@@ -30,7 +30,7 @@ function App() {
 
         <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart} />} />
         <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
-        <Route path="orders" element={<OrdersPage cart={cart} />} />
+        <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart} />} />
         <Route path="*" element={<NotFoundPage cart={cart} />} />
 
       </Routes>

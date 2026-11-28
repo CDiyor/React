@@ -3,6 +3,7 @@ import { formatMoney } from "../../utils/money";
 import CheckMarkIcon from '../../assets/images/icons/checkmark.png'
 import axios from 'axios'
 export function Product({ product, loadCart }) {
+    const [addedToCart, setAddedToCart] = useState(false);
     const [quantity, setQuantity] = useState(1);
     const addToCart = async () => {
         await axios.post('/api/cart-items', {
@@ -10,6 +11,11 @@ export function Product({ product, loadCart }) {
             quantity
         });
         await loadCart();
+
+        setAddedToCart(true);
+        setTimeout(() => {
+            setAddedToCart(false)
+        }, 2000)
     }
     const selectQuantity = (event) => {
         const quantitySelected = Number(event.target.value);
@@ -55,12 +61,12 @@ export function Product({ product, loadCart }) {
 
         <div className="product-spacer"></div>
 
-        <div className="added-to-cart">
+        <div className="added-to-cart" style={{ opacity: addedToCart ? 1 : 0 }}>
             <img src={CheckMarkIcon} />
             Added
         </div>
 
-        <button className="add-to-cart-button button-primary"
+        <button className="add-to-cart-button button-primary "
             onClick={addToCart}>
             Add to Cart
         </button>

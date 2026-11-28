@@ -4,13 +4,13 @@ import { OrderHeader } from './OrderHeader'
 import { OrderDetail } from './OrderDetail'
 import './OrdersPage.css'
 
-export function OrdersGrid({ orders }) {
+export function OrdersGrid({ orders, loadCart }) {
     return (<div className="orders-grid">
         {orders.map((order) => {
             return (
                 <><div key={order.id} className="order-container">
                     <OrderHeader order={order} />
-                    <OrderDetail order={order} />
+                    <OrderDetail order={order} loadCart={loadCart} />
 
                 </div></>
             )
