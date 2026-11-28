@@ -1,6 +1,6 @@
 import { Header } from "../components/Header"
 
-export function NotFoundPage() {
+export function NotFoundPage({ cart }) {
     return (<>
         <Header />
         <div>
