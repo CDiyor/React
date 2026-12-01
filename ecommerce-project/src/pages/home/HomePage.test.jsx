@@ -48,4 +48,9 @@ describe('HomePage component', () => {
         expect(within(productContainers[1]).getByText('Intermediate Size Basketball')).toBeInTheDocument();
 
     })
+    it('checks for add to cart button', async () => {
+        render(<MemoryRouter><HomePage cart={[]} loadCart={loadCart} /></MemoryRouter>)
+        const productContainers = await screen.findAllByTestId('product-container')
+        expect(within(productContainers[0]).getByTestId('add-to-cart-button')).toBeInTheDocument();
+    })
 })
